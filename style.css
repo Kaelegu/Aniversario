@@ -1,0 +1,168 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: #12cec4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* 📖 LIBRO */
+.book {
+  position: relative;
+  width: 90vw;
+  max-width: 350px;
+  height: 80vh;
+  max-height: 600px;
+  perspective: 2500px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+/* 📄 PÁGINA */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  /* 🔥 evita transparencia */
+  background: #f5f1e8;
+
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+
+  transition: transform 1s cubic-bezier(0.77, 0, 0.18, 1);
+
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Orden de páginas */
+.page:nth-child(1) { z-index: 5; }
+.page:nth-child(2) { z-index: 4; }
+.page:nth-child(3) { z-index: 3; }
+.page:nth-child(4) { z-index: 2; }
+.page:nth-child(5) { z-index: 1; }
+
+/* 🔄 GIRO */
+.page.flipped {
+  transform: rotateY(-180deg);
+}
+
+/* 🖼️ CARA FRONTAL */
+.front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  transform: rotateY(0deg);
+}
+
+/* 📄 CARA TRASERA */
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #f5f1e8;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  border-radius: 12px;
+
+  /* efecto papel */
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.2);
+}
+
+/* 🖼️ IMÁGENES */
+.front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+  transition: transform 1s ease;
+}
+
+/* leve deformación (simula curvatura) */
+.page.flipped .front img {
+  transform: scale(1.02);
+}
+
+/* ✍️ TEXTO */
+.text {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  color: white;
+  font-size: 1.3em;
+}
+
+/* 🌗 CURVATURA SIMULADA (luz dinámica) */
+.page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.25) 0%,
+    rgba(0,0,0,0.15) 20%,
+    rgba(255,255,255,0.1) 50%,
+    rgba(0,0,0,0.2) 80%,
+    rgba(0,0,0,0.4) 100%
+  );
+
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.page.flipped::after {
+  opacity: 1;
+}
+
+/* 📖 BORDE (simula doblado de hoja) */
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 100%;
+
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.4),
+    rgba(0,0,0,0.1),
+    transparent
+  );
+
+  z-index: 20;
+}
+
+/* ❤️ Página final */
+.final {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #4c0d88, #0c580c);
+}
+
+.final-text {
+  text-align: center;
+  padding: 20px;
+  color: white;
+}
+
+.final-text h1 {
+  margin-bottom: 15px;
+}
+
+.final-text p {
+  line-height: 1.5;
+}
